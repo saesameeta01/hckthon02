@@ -1,0 +1,153 @@
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind base;
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind components;
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 213 31% 91%;
+    --card: 222 47% 14%;
+    --card-foreground: 213 31% 91%;
+    --border: 217 33% 20%;
+    --input: 217 33% 18%;
+    --primary: 199 89% 64%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 291 47% 71%;
+    --muted: 217 33% 25%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 291 47% 71%;
+    --destructive: 0 84% 60%;
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+    --radius: 0.5rem;
+    --editor-bg: 230 15% 12%;
+    --panel-bg: 222 47% 13%;
+    --sidebar-bg: 222 47% 10%;
+    --tab-active: 222 47% 16%;
+  }
+
+  .light {
+    --background: 0 0% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --border: 220 13% 88%;
+    --input: 220 13% 93%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 291 47% 55%;
+    --muted: 220 13% 93%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 291 47% 55%;
+    --destructive: 0 84% 55%;
+    --success: 142 71% 38%;
+    --warning: 38 92% 45%;
+    --editor-bg: 0 0% 99%;
+    --panel-bg: 0 0% 97%;
+    --sidebar-bg: 220 13% 94%;
+    --tab-active: 0 0% 100%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .ide-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .ide-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .ide-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+  .ide-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+
+  .tab-active {
+    background: hsl(var(--tab-active));
+    border-top: 2px solid hsl(var(--primary));
+  }
+
+  .error-gutter {
+    background: hsl(0 84% 60% / 0.15);
+    border-left: 3px solid hsl(0 84% 60%);
+  }
+
+  .step-highlight {
+    background: hsl(var(--primary) / 0.1);
+    border-left: 2px solid hsl(var(--primary));
+  }
+
+  .variable-row:hover {
+    background: hsl(var(--muted) / 0.5);
+  }
+
+  .file-tree-item:hover {
+    background: hsl(var(--muted) / 0.4);
+  }
+
+  .file-tree-item.active {
+    background: hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary));
+  }
+
+  .panel-resize-handle {
+    background: hsl(var(--border));
+    transition: background 150ms ease;
+  }
+  .panel-resize-handle:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  .btn-primary {
+    @apply bg-sky-400 hover:bg-sky-300 text-slate-900 font-semibold px-4 py-2 rounded-lg
+           transition-all duration-150 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-white/10 text-foreground px-3 py-2 rounded-lg
+           transition-all duration-150 active:scale-95;
+  }
+
+  .code-keyword { color: #C792EA; }
+  .code-string  { color: #C3E88D; }
+  .code-comment { color: #546E7A; font-style: italic; }
+  .code-number  { color: #F78C6C; }
+  .code-builtin { color: #82AAFF; }
+  .code-func    { color: #82AAFF; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in { animation: fadeIn 200ms ease forwards; }
+
+  @keyframes pulse-highlight {
+    0%   { background-color: hsl(var(--primary) / 0.3); }
+    100% { background-color: transparent; }
+  }
+  .animate-highlight { animation: pulse-highlight 800ms ease forwards; }
+}
